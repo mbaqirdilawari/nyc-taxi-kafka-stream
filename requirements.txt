@@ -1,0 +1,7 @@
+confluent-kafka
+psycopg2-binary
+python-dotenv
+pandas
+pyarrow
+plotly
+streamlit>=1.50

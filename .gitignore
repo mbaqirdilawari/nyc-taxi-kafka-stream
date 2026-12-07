@@ -1,0 +1,10 @@
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Python
+.venv/
+__pycache__/
+
+# Mac
+.DS_Store
