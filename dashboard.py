@@ -151,9 +151,18 @@ def live_dashboard():
     if seconds_since_last <= 60:
         st.success(f"Stream is live. Last trip arrived {seconds_since_last:.0f} seconds ago.")
     else:
-        minutes_since_last = seconds_since_last / 60
+        minutes_since_last = int(seconds_since_last // 60)
+        # Writing the time since the last trip in minutes, hours or days
+        if minutes_since_last <= 1:
+            time_text = "1 minute ago"
+        elif minutes_since_last < 120:
+            time_text = f"{minutes_since_last} minutes ago"
+        elif minutes_since_last < 48 * 60:
+            time_text = f"{minutes_since_last // 60} hours ago"
+        else:
+            time_text = f"{minutes_since_last // (24 * 60)} days ago"
         st.warning(
-            f"Stream is paused. Last trip arrived {minutes_since_last:.0f} minutes ago. "
+            f"Stream is paused. Last trip arrived {time_text}. "
             "The numbers below show everything stored so far."
         )
 
