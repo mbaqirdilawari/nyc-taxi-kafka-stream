@@ -149,6 +149,7 @@ Two problems showed up during the first run, and both are fixed in the code.
 | `schema.sql` | Table definitions |
 | `db.py`, `settings.py` | Database connection and settings |
 | `.env.example` | Example settings, copied to `.env` |
+| `.github/workflows/keep_database_awake.yml` | Reads the database every 3 days so the free Supabase project is not paused |
 
 ## How to run it
 
@@ -196,3 +197,5 @@ The sample file is already in the repository. To rebuild it, download `yellow_tr
 ### Using Supabase for the online dashboard
 
 To make the dashboard public, the database has to be reachable from the internet. I created a Supabase project, copied its Session pooler connection string into `.env` as `DATABASE_URL`, and added the same value as a secret named `DATABASE_URL` in the Streamlit Community Cloud app settings. The password stays in `.env` and in the Streamlit secrets. `.env` is listed in `.gitignore`, so it is never committed.
+
+Supabase pauses free projects after a week without database activity, which would stop the online dashboard. A GitHub Actions job in `.github/workflows/keep_database_awake.yml` counts the rows in `taxi_trips` every 3 days to keep the project active. It reads the connection string from a repository secret named `DATABASE_URL`.
